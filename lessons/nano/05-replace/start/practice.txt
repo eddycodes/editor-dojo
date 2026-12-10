@@ -1,0 +1,14 @@
+# nano lesson 5: search and replace
+# See the lesson text for the steps (./learn hint nano 5 if stuck).
+# 1. A British spelling appears 4 times: replace them all at once.
+# 2. The fruit list: replace only the 2nd and 4th fruit with pear.
+# ------------------------------------------------------------
+
+My favourite colour is blue.
+The colour of the sky changes.
+A colour wheel, a colour chart.
+
+apple
+apple
+apple
+apple

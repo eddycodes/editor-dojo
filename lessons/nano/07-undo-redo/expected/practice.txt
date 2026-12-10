@@ -1,0 +1,11 @@
+# nano lesson 7: undo and redo
+# 1. Cut the line 'TEMP' with Ctrl-K.
+# 2. Undo with Alt-U: it comes back.
+# 3. Redo with Alt-E: it's gone again. Leave it gone.
+# 4. On 'version: 1' change 1 to 2. Then go to ANOTHER line, type a few
+#    random letters and remove them with Alt-U (undo), not Backspace.
+# Save and exit.
+# ------------------------------------------------------------
+
+name: app
+version: 2

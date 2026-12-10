@@ -1,0 +1,16 @@
+# nano lesson 8: indenting and commenting
+# 1. Select the three lines inside the 'server' block: cursor on 'listen',
+#    Alt-A, then Down-arrow twice and Ctrl-E so the selection reaches into
+#    the 'root' line (a selection ending at the very start of a line skips it).
+#    Press Alt-} to indent them (nano indents with one Tab by default).
+#    Press Alt-A again to end the selection.
+# 2. With the cursor on the 'debug on;' line, press Alt-3 to comment it out.
+# Save and exit.
+# ------------------------------------------------------------
+
+server {
+listen 80;
+server_name example.test;
+root /var/www;
+}
+debug on;

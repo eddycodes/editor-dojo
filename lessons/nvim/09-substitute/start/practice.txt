@@ -1,0 +1,18 @@
+# Lesson 9: search and replace with :s
+# See the lesson text for the steps (./learn hint nvim 9 if stuck).
+# The text below has three things to fix:
+#   1. one British spelling that appears 4 times: fix them all at once
+#   2. the 'cat cat cat' line: replace only the FIRST one with dog
+#   3. the fruit list: replace only the 2nd and 4th fruit with pear, using confirm
+# ------------------------------------------------------------
+
+My favourite colour is blue.
+The colour of the sky changes.
+A colour wheel, a colour chart.
+
+cat cat cat
+
+apple
+apple
+apple
+apple

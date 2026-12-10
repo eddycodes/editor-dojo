@@ -1,0 +1,13 @@
+# Lesson 1: modes, typing, saving
+# 1. Use the arrow keys to put the cursor on the empty line under 'Say hello:'.
+# 2. Press i (Insert mode) and type:  I can edit in Neovim
+# 3. Press Esc to go back to Normal mode.
+# 4. Move to the line 'The quick brown', press A and type:  fox
+#    (A jumps to the end of the line and starts Insert mode; include the space.)
+# 5. Press Esc, then type :wq and Enter to save and quit.
+# ------------------------------------------------------------
+
+Say hello:
+
+
+The quick brown

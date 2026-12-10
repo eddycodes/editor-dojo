@@ -1,0 +1,4 @@
+# invoice settings
+currency: EUR
+due_days: 14
+footer: Thank you for your business

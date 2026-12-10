@@ -1,0 +1,16 @@
+# Lesson 12: macros (record once, replay many times)
+# Turn every 'name,role' line into '- name (role)'.
+# Put the cursor on the 'alice' line, then record into register a:
+#   qa  0  i- <Esc>  f,  s (<Esc>  A)<Esc>  j  q
+# That converts alice and moves down. Now replay it 7 times:  7@a
+# Then :wq
+# ------------------------------------------------------------
+
+alice,admin
+bob,editor
+carol,viewer
+dave,editor
+erin,admin
+frank,viewer
+grace,editor
+heidi,viewer

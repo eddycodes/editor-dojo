@@ -1,0 +1,11 @@
+# Lesson 3: deleting with x, dw, dd, D and counts
+# 1. Line 1 says 'really' twice: put the cursor on the first one and press dw.
+# 2. Line 2 ends with three '!': delete two of them with x (or 2x).
+# 3. Delete the three DELETE ME lines: on the first one press 3dd.
+# 4. On the last line, put the cursor on ';' and press D (delete to end of line).
+# Then :wq
+# ------------------------------------------------------------
+
+Neovim is really fun.
+It makes editing quick!
+Keep this line

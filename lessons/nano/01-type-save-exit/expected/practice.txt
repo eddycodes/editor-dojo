@@ -1,0 +1,9 @@
+# nano lesson 1: type, save, exit
+# 1. Use the arrow keys to go to the empty line under 'Write here:'.
+# 2. Just type:  nano is easy   (nano is always in typing mode)
+# 3. Press Ctrl-O (write Out), then Enter to accept the file name.
+# 4. Press Ctrl-X to exit.
+# ------------------------------------------------------------
+
+Write here:
+nano is easy

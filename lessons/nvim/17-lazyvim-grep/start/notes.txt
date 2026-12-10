@@ -1,0 +1,2 @@
+Remember: the API lives at http://api.example.test
+The website is http://www.example.test

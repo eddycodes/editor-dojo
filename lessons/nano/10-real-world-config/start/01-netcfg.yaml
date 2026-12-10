@@ -1,0 +1,17 @@
+# nano lesson 10: real-world server config (two files open)
+# This netplan file has two problems:
+#   1. 'dhcp4: true' is indented wrong: it must line up with 'optional'
+#      (6 spaces). YAML uses SPACES, never Tabs.
+#   2. The Wi-Fi password is 'changeme': set it to 'correct-horse'.
+# Save (Ctrl-O, Enter), then Alt-. to switch to sshd_config (task at its top).
+# ------------------------------------------------------------
+
+network:
+  version: 2
+  wifis:
+    wlp2s0:
+      optional: true
+        dhcp4: true
+      access-points:
+        "HomeNet":
+          password: "changeme"

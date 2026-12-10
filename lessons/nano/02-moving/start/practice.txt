@@ -1,0 +1,30 @@
+# nano lesson 2: moving around quickly
+# Tip: Alt-N turns line numbers on and off.
+# 1. Press Ctrl-/ (or Ctrl-_ ), type 25, Enter: you're on line 25.
+#    Change BROKEN to ok (Ctrl-E jumps to end of line; Backspace; type).
+# 2. Press Alt-/ to jump to the end of the file: that's the empty line after
+#    the text. Press Up once, then Ctrl-E, then type ' END'.
+# 3. Press Alt-\ to jump back to the first line.
+# 4. Go to line 15. Press Ctrl-A (start of line) and type '- '.
+# Save (Ctrl-O, Enter) and exit (Ctrl-X).
+# ------------------------------------------------------------
+line 11: ok
+line 12: ok
+line 13: ok
+line 14: ok
+start here
+line 16: ok
+line 17: ok
+line 18: ok
+line 19: ok
+line 20: ok
+line 21: ok
+line 22: ok
+line 23: ok
+line 24: ok
+line 25: BROKEN
+line 26: ok
+line 27: ok
+line 28: ok
+line 29: ok
+the end

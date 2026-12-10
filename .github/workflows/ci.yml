@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install editors
+        run: sudo apt-get update && sudo apt-get install -y neovim nano shellcheck
+      - name: Versions
+        run: nvim --version | head -1 && nano --version | head -1
+      - name: shellcheck
+        run: shellcheck learn tests/selftest.sh
+      - name: Self-test (every answer passes, every start fails)
+        run: tests/selftest.sh
+      - name: Solve the core lessons in the real editors
+        run: tests/solve.py

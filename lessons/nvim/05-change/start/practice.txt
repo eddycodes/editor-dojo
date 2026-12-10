@@ -1,0 +1,13 @@
+# Lesson 5: change with c
+# 1. Line 1: change Bob to Ada using ci"  (change inside quotes).
+# 2. Line 2: replace everything inside the quotes with Hello (ci" again).
+# 3. Line 3: put the cursor on 'red', type ct, (change until the comma) and type blue.
+# 4. Line 4: put the cursor on 'cat' and use ciw to make it dog;
+#    then on 'mat' use cw to make it rug.
+# Then :wq
+# ------------------------------------------------------------
+
+name = "Bob"
+greeting = "Good morning, everyone"
+color: red, size: large
+The cat sat on the mat.

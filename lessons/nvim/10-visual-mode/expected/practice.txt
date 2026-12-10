@@ -1,0 +1,19 @@
+# Lesson 10: visual mode (selecting)
+# 1. Indent the 3 lines inside the function: put the cursor on 'let a',
+#    press V (select lines), j j, then > . (Neovim indents with one Tab here.)
+# 2. Comment out the four console.log lines: cursor on the 'c' of the first,
+#    press Ctrl-v (block select), j j j, then I, type '// ' and press Esc.
+# 3. On the last line select 'not really ' with v (+ motions) and press d.
+# Then :wq
+# ------------------------------------------------------------
+
+function demo() {
+	let a = 1;
+	let b = 2;
+	return a + b;
+}
+// console.log(debug1);
+// console.log(debug2);
+// console.log(debug3);
+// console.log(debug4);
+The answer is 42.

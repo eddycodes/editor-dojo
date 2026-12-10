@@ -1,0 +1,2 @@
+editor=nano
+open=01-netcfg.yaml sshd_config

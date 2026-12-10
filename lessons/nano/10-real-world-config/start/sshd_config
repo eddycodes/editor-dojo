@@ -1,0 +1,11 @@
+# sshd_config task:
+#   PermitRootLogin yes        -> no
+#   PasswordAuthentication yes -> no
+#   uncomment the '#Port 22' line (remove the #)
+# Save, then Ctrl-X closes each file (twice to exit nano).
+# ------------------------------------------------------------
+
+#Port 22
+PermitRootLogin yes
+PasswordAuthentication yes
+PubkeyAuthentication yes

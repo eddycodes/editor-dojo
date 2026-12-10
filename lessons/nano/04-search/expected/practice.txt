@@ -1,0 +1,64 @@
+# nano lesson 4: searching
+# There are 60 log lines. Three of them contain a word in capitals that
+# means 'remove me' (F-I-X-M-E). Press Ctrl-W, type that word, Enter.
+# On the match, Ctrl-K cuts the line. Then Alt-W finds the next one.
+# Remove all three, then save and exit.
+# ------------------------------------------------------------
+
+log line 1: all good
+log line 2: all good
+log line 3: all good
+log line 4: all good
+log line 5: all good
+log line 6: all good
+log line 7: all good
+log line 8: all good
+log line 9: all good
+log line 10: all good
+log line 11: all good
+log line 13: all good
+log line 14: all good
+log line 15: all good
+log line 16: all good
+log line 17: all good
+log line 18: all good
+log line 19: all good
+log line 20: all good
+log line 21: all good
+log line 22: all good
+log line 23: all good
+log line 24: all good
+log line 25: all good
+log line 26: all good
+log line 27: all good
+log line 28: all good
+log line 29: all good
+log line 30: all good
+log line 31: all good
+log line 32: all good
+log line 34: all good
+log line 35: all good
+log line 36: all good
+log line 37: all good
+log line 38: all good
+log line 39: all good
+log line 40: all good
+log line 41: all good
+log line 42: all good
+log line 43: all good
+log line 44: all good
+log line 45: all good
+log line 46: all good
+log line 47: all good
+log line 48: all good
+log line 49: all good
+log line 50: all good
+log line 52: all good
+log line 53: all good
+log line 54: all good
+log line 55: all good
+log line 56: all good
+log line 57: all good
+log line 58: all good
+log line 59: all good
+log line 60: all good

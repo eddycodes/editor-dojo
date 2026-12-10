@@ -1,0 +1,15 @@
+# nano lesson 6: selecting, copying and cutting regions
+# 1. Copy the whole 'function hello' block (3 lines) to the end of the file:
+#    cursor at the start of 'function hello', Alt-A (set mark), move down
+#    3 lines to the start of the empty line, Alt-6 (copy).
+#    Go to the end (Alt-/), and Ctrl-U (paste).
+# 2. On the line 'This is not a test.' remove 'not ' : put the cursor on
+#    the 'n', Alt-A, Right-arrow 4 times, Ctrl-K (cuts just the selection).
+# Save and exit.
+# ------------------------------------------------------------
+
+function hello() {
+  return 'hi';
+}
+
+This is not a test.

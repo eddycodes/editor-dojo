@@ -1,0 +1,15 @@
+# Lesson 11: text objects
+# 1. Put the cursor anywhere in the DELETE THIS PARAGRAPH block and press dap.
+# 2. Put the cursor INSIDE the parentheses on the print(...) line (e.g. on
+#    old_value), then ci( and type new_value
+# 3. On the <title> line, use cit (change inside tag) and type Editor Dojo
+# 4. On the <p> line, put the cursor inside 'cruel' and press dat.
+# Then :wq
+# ------------------------------------------------------------
+
+keep this paragraph
+it has two lines
+
+print(new_value)
+<title>Editor Dojo</title>
+<p>Hello world</p>

@@ -1,0 +1,17 @@
+# nano lesson 3: cut and paste lines
+# 1. The steps are in the wrong order. Cut '3. deploy' with Ctrl-K, move
+#    down to the line after '2. test' and press Ctrl-U (paste).
+# 2. Delete the line 'junk': go to it and press Ctrl-K.
+# 3. Pressing Ctrl-K several times in a row cuts several lines together:
+#    cut the three 'old:' lines and paste them all at the very end.
+# Save and exit.
+# ------------------------------------------------------------
+
+1. write code
+junk
+3. deploy
+2. test
+old: one
+old: two
+old: three
+new stuff

@@ -1,0 +1,12 @@
+# Lesson 13: several files, buffers and splits
+# 1. Type :vs todo.txt to open todo.txt in a split next to this file.
+# 2. In todo.txt, put the cursor on the 'buy milk' line and press yy.
+#    (todo.txt opens on the left and gets the cursor.)
+# 3. Ctrl-w l moves to this window on the right (Ctrl-w h goes back left).
+#    Go to the 'Copied:' line here and press p.
+# 4. Back in todo.txt, change '[ ]' to '[x]' on the buy milk line
+#    (cursor on the space between the brackets, then rx).
+# 5. :wqa saves all files and quits everything.
+# ------------------------------------------------------------
+
+Copied:

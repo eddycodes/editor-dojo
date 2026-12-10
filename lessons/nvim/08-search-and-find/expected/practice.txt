@@ -1,0 +1,21 @@
+# Lesson 8: search with / and find with f t
+# 1. Three lines start with a capitalised to-do marker. Search for it with /
+#    (the exact word is in the lesson text), change it to DONE with cw,
+#    then press n (next match) and . (repeat) until all three are DONE.
+# 2. On the line 'a,b,c,d,e' press 0, then f, to jump to the first comma,
+#    ; to repeat the jump (to the 3rd comma), then D. Result: a,b,c
+# 3. Put the cursor on the word 'foo' on the last line and press * to jump
+#    to the next 'foo'. Change that one to bar (cw).
+# Then :wq
+# ------------------------------------------------------------
+
+DONE write tests
+ship it
+DONE update docs
+relax
+DONE celebrate
+
+a,b,c
+
+first foo
+second bar

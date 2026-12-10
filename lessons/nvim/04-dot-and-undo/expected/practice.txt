@@ -1,0 +1,15 @@
+# Lesson 4: repeat with . and undo with u
+# 1. Line 1 has the filler word 'um' three times. Delete the first with dw,
+#    then move to the next one (w) and press . (dot) to repeat the delete.
+# 2. Add ';' to the end of each '- item' line: on the first, A ; Esc,
+#    then j . and j . for the other two.
+# 3. Delete the line 'IMPORTANT: keep me' with dd, then press u to undo it.
+#    (Ctrl-r redoes. Try it, then u again so the line stays.)
+# Then :wq
+# ------------------------------------------------------------
+
+So I think we should ship it.
+- item;
+- item;
+- item;
+IMPORTANT: keep me

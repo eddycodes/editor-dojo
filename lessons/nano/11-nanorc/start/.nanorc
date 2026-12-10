@@ -1,0 +1,9 @@
+# nano lesson 11: write your own nanorc (settings file)
+# Under this header, add these four lines, in this order:
+#   set linenumbers
+#   set autoindent
+#   set tabsize 4
+#   set tabstospaces
+# Save and exit.
+# ------------------------------------------------------------
+

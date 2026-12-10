@@ -1,0 +1,9 @@
+# Lesson 2: moving with h j k l and w b e
+# No arrow keys this time. Fix the three typos with r (replace one character):
+#   qwick -> quick     jumpz -> jumps     fazt -> fast
+# Move with h j k l, jump words with w (next word), b (back), e (end of word).
+# Put the cursor ON the wrong letter, press r, then the right letter. Then :wq
+# ------------------------------------------------------------
+
+The quick brown fox jumps over the lazy dog.
+Vim motions are fast once your fingers learn them.

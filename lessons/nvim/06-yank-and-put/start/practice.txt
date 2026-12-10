@@ -1,0 +1,13 @@
+# Lesson 6: copy (yank) and paste (put)
+# 1. '3. three' and '2. two' are swapped. Put the cursor on '3. three',
+#    press dd (cut it), then p (paste below the line the cursor lands on).
+# 2. Put the cursor on the '-----' line, press yy (copy line),
+#    move to the last line with j, and press p to paste it below.
+# Then :wq
+# ------------------------------------------------------------
+
+Shopping list
+-----
+1. one
+3. three
+2. two

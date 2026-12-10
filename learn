@@ -1,0 +1,238 @@
+#!/usr/bin/env bash
+# editor-dojo: hands-on terminal exercises for Neovim and nano.
+# Usage: ./learn help
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LESSONS="$ROOT/lessons"
+# Work copies live outside the repo so editors (and LazyVim's root detection)
+# never see the expected/ answers.
+STATE="${EDITOR_DOJO_HOME:-${XDG_STATE_HOME:-$HOME/.local/state}/editor-dojo}"
+PROGRESS="$STATE/progress"
+TRACKS=(nvim nano)
+
+if [[ -t 1 ]]; then
+  B=$'\e[1m' DIM=$'\e[2m' G=$'\e[32m' R=$'\e[31m' Y=$'\e[33m' C=$'\e[36m' N=$'\e[0m'
+else
+  B='' DIM='' G='' R='' Y='' C='' N=''
+fi
+
+die() { printf '%serror:%s %s\n' "$R" "$N" "$*" >&2; exit 1; }
+
+valid_track() {
+  local t
+  for t in "${TRACKS[@]}"; do [[ "$1" == "$t" ]] && return 0; done
+  die "unknown track '$1' (use: ${TRACKS[*]})"
+}
+
+# lesson_dir TRACK N -> prints the lesson folder for lesson number N
+lesson_dir() {
+  local n d
+  [[ "$2" =~ ^[0-9]+$ ]] || die "lesson must be a number, got '$2'"
+  n=$(printf '%02d' "$((10#$2))")
+  for d in "$LESSONS/$1/$n"-*/; do
+    [[ -d "$d" ]] && { printf '%s\n' "${d%/}"; return 0; }
+  done
+  die "no lesson $2 in track $1 (see: ./learn list)"
+}
+
+lesson_ids() { # TRACK -> NN-slug per line, sorted
+  local d
+  for d in "$LESSONS/$1"/[0-9][0-9]-*/; do basename "$d"; done
+}
+
+meta() { # LESSON_DIR KEY -> value from lesson's meta file
+  sed -n "s/^$2=//p" "$1/meta" | head -n1
+}
+
+title() { sed -n '1s/^# *//p' "$1/lesson.md"; }
+
+status_of() { # TRACK ID -> pass|fail|''
+  [[ -f "$PROGRESS" ]] || return 0
+  sed -n "s|^$1/$2 ||p" "$PROGRESS" | tail -n1
+}
+
+set_status() { # TRACK ID STATUS
+  mkdir -p "$STATE"
+  touch "$PROGRESS"
+  local tmp
+  tmp=$(mktemp)
+  grep -v "^$1/$2 " "$PROGRESS" >"$tmp" || true
+  printf '%s/%s %s\n' "$1" "$2" "$3" >>"$tmp"
+  mv "$tmp" "$PROGRESS"
+}
+
+work_dir() { printf '%s/work/%s/%s\n' "$STATE" "$1" "$(basename "$2")"; }
+
+reset_work() { # TRACK LESSON_DIR
+  local w
+  w=$(work_dir "$1" "$2")
+  rm -rf "$w"
+  mkdir -p "$w"
+  cp -a "$2/start/." "$w/"
+}
+
+# normalise SRC DST: copy tree, strip trailing whitespace, ensure final newline.
+# nano does not add a final newline by default; Neovim does. Neither should fail you.
+normalise() {
+  local f rel
+  mkdir -p "$2"
+  while IFS= read -r -d '' f; do
+    rel="${f#"$1"/}"
+    case "$rel" in *.swp | *~ | .*.swp) continue ;; esac
+    mkdir -p "$2/$(dirname "$rel")"
+    sed -e 's/[[:space:]]*$//' -e '$a\' "$f" >"$2/$rel"
+  done < <(find "$1" -type f -print0)
+}
+
+# compare EXPECTED_DIR WORK_DIR -> 0 if equal; prints a short diff otherwise
+compare() {
+  local tmp rc=0
+  tmp=$(mktemp -d)
+  normalise "$1" "$tmp/expected"
+  normalise "$2" "$tmp/yours"
+  if ! diff -ru "$tmp/expected" "$tmp/yours" >"$tmp/diff"; then
+    rc=1
+    if [[ "${QUIET:-0}" != 1 ]]; then
+      printf '%sWhat is still different%s (- expected, + yours):\n' "$Y" "$N"
+      sed -e "s|$tmp/||g" "$tmp/diff" | grep -v '^diff -ru' | head -n 30
+    fi
+  fi
+  rm -rf "$tmp"
+  return "$rc"
+}
+
+check() { # TRACK N
+  local dir id w
+  dir=$(lesson_dir "$1" "$2"); id=$(basename "$dir"); w=$(work_dir "$1" "$dir")
+  [[ -d "$w" ]] || die "you haven't started this lesson yet: ./learn $1 $2"
+  if compare "$dir/expected" "$w"; then
+    set_status "$1" "$id" pass
+    printf '%s✔ %s %s: PASS%s\n' "$G" "$1" "$id" "$N"
+  else
+    set_status "$1" "$id" fail
+    printf '%s✘ %s %s: not yet%s  (hint: ./learn hint %s %s)\n' "$R" "$1" "$id" "$N" "$1" "$2"
+    return 1
+  fi
+}
+
+open_editor() { # TRACK LESSON_DIR WORK_DIR
+  local mode files
+  mode=$(meta "$2" editor)
+  read -r -a files <<<"$(meta "$2" open)"
+  cd "$3"
+  case "$mode" in
+    nvim-clean) nvim --clean "${files[@]}" ;;
+    nvim) nvim "${files[@]}" ;;
+    nano) nano --ignorercfiles "${files[@]}" ;;
+    *) die "lesson $(basename "$2") has unknown editor '$mode'" ;;
+  esac
+}
+
+render() { # pretty-print lesson markdown in the terminal
+  sed -e "s/^# \(.*\)/${B}${C}\1${N}/" \
+      -e "s/^## \(.*\)/${B}\1${N}/" \
+      -e "s/\`\([^\`]*\)\`/${Y}\1${N}/g" "$1"
+}
+
+run_lesson() { # TRACK N
+  local dir id w next ans
+  dir=$(lesson_dir "$1" "$2"); id=$(basename "$dir"); w=$(work_dir "$1" "$dir")
+  [[ -d "$w" ]] || reset_work "$1" "$dir"
+  while true; do
+    clear 2>/dev/null || true
+    render "$dir/lesson.md"
+    printf '\n%sPress Enter to open the editor (Ctrl-C to quit)…%s ' "$DIM" "$N"
+    read -r _
+    (open_editor "$1" "$dir" "$w")
+    echo
+    if check "$1" "$2"; then
+      next=$((10#$2 + 1))
+      if ls -d "$LESSONS/$1/$(printf '%02d' "$next")"-*/ >/dev/null 2>&1; then
+        printf 'Next lesson? [Y/n] '; read -r ans
+        [[ "$ans" =~ ^[Nn] ]] && return 0
+        run_lesson "$1" "$next"; return 0
+      fi
+      printf '%s🎉 You finished the %s track!%s\n' "$G" "$1" "$N"; return 0
+    fi
+    printf '[r]etry, [h]int, [s]tart over, [q]uit? '; read -r ans
+    case "$ans" in
+      h*) echo; render "$dir/hint.md"; printf '\n%sPress Enter…%s ' "$DIM" "$N"; read -r _ ;;
+      s*) reset_work "$1" "$dir" ;;
+      q*) return 0 ;;
+    esac
+  done
+}
+
+bar() { # DONE TOTAL
+  local w=20 f i full='' empty=''
+  f=$(($2 > 0 ? $1 * w / $2 : 0))
+  for ((i = 0; i < w; i++)); do
+    if ((i < f)); then full+='█'; else empty+='░'; fi
+  done
+  printf '%s%s%s%s' "$G" "$full" "$N" "$empty"
+}
+
+progress() {
+  local t total done id
+  for t in "${TRACKS[@]}"; do
+    total=0 done=0
+    while read -r id; do
+      total=$((total + 1))
+      [[ "$(status_of "$t" "$id")" == pass ]] && done=$((done + 1))
+    done < <(lesson_ids "$t")
+    printf '%-5s %s %2d/%d\n' "$t" "$(bar "$done" "$total")" "$done" "$total"
+  done
+}
+
+list() {
+  local t id s mark dir
+  for t in "${TRACKS[@]}"; do
+    [[ $# -gt 0 && "$1" != "$t" ]] && continue
+    printf '\n%s%s%s\n' "$B" "$t" "$N"
+    while read -r id; do
+      dir="$LESSONS/$t/$id"
+      s=$(status_of "$t" "$id")
+      case "$s" in pass) mark="$G✔$N" ;; fail) mark="$R✘$N" ;; *) mark="$DIM·$N" ;; esac
+      printf '  %s %s  %s\n' "$mark" "${id%%-*}" "$(title "$dir")"
+    done < <(lesson_ids "$t")
+  done
+  printf '\nStart one with: %s./learn nvim 1%s   or   %s./learn nano 1%s\n' "$Y" "$N" "$Y" "$N"
+}
+
+usage() {
+  cat <<EOF
+${B}editor-dojo${N}: learn Neovim and nano by doing.
+
+  ./learn                     list lessons and your status
+  ./learn nvim N              do Neovim lesson N (opens the editor, checks when you quit)
+  ./learn nano N              do nano lesson N
+  ./learn check TRACK N       check your work again
+  ./learn hint TRACK N        show the hint
+  ./learn reset TRACK N       throw away your work and start the lesson over
+  ./learn progress            progress bars
+  ./learn path TRACK N        print where your work copy lives
+
+Work copies and progress: $STATE
+EOF
+}
+
+main() {
+  local cmd="${1:-list}"
+  case "$cmd" in
+    nvim | nano) [[ $# -ge 2 ]] || { list "$cmd"; exit 0; }; run_lesson "$1" "$2" ;;
+    check) [[ $# -eq 3 ]] || die "usage: ./learn check TRACK N"; valid_track "$2"; check "$2" "$3" ;;
+    hint) [[ $# -eq 3 ]] || die "usage: ./learn hint TRACK N"; valid_track "$2"; render "$(lesson_dir "$2" "$3")/hint.md" ;;
+    reset)
+      [[ $# -eq 3 ]] || die "usage: ./learn reset TRACK N"; valid_track "$2"
+      reset_work "$2" "$(lesson_dir "$2" "$3")"; echo "Lesson $2 $3 is back to its starting state." ;;
+    path) [[ $# -eq 3 ]] || die "usage: ./learn path TRACK N"; valid_track "$2"; work_dir "$2" "$(lesson_dir "$2" "$3")" ;;
+    progress) progress ;;
+    list | ls) list ;;
+    help | -h | --help) usage ;;
+    *) usage; exit 1 ;;
+  esac
+}
+
+# Allow tests to source the functions without running main.
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then main "$@"; fi
