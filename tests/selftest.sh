@@ -5,7 +5,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# shellcheck source=../learn
+# shellcheck source=learn  # path is relative to the repo root, where CI runs shellcheck
 source "$ROOT/learn"
 # shellcheck disable=SC2034 # read by compare() in learn
 QUIET=1
