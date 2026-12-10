@@ -79,8 +79,9 @@ normalise() {
   mkdir -p "$2"
   while IFS= read -r -d '' f; do
     rel="${f#"$1"/}"
-    case "$rel" in *.swp | *~ | .*.swp) continue ;; esac
+    case "$rel" in *.swp | *~) continue ;; esac
     mkdir -p "$2/$(dirname "$rel")"
+    # shellcheck disable=SC1003 # '$a\' is sed's "append final newline if missing", not an escape
     sed -e 's/[[:space:]]*$//' -e '$a\' "$f" >"$2/$rel"
   done < <(find "$1" -type f -print0)
 }
@@ -174,14 +175,14 @@ bar() { # DONE TOTAL
 }
 
 progress() {
-  local t total done id
+  local t total passed id
   for t in "${TRACKS[@]}"; do
-    total=0 done=0
+    total=0 passed=0
     while read -r id; do
       total=$((total + 1))
-      [[ "$(status_of "$t" "$id")" == pass ]] && done=$((done + 1))
+      [[ "$(status_of "$t" "$id")" == pass ]] && passed=$((passed + 1))
     done < <(lesson_ids "$t")
-    printf '%-5s %s %2d/%d\n' "$t" "$(bar "$done" "$total")" "$done" "$total"
+    printf '%-5s %s %2d/%d\n' "$t" "$(bar "$passed" "$total")" "$passed" "$total"
   done
 }
 

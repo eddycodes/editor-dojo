@@ -10,7 +10,7 @@ jobs:
       - name: Versions
         run: nvim --version | head -1 && nano --version | head -1
       - name: shellcheck
-        run: shellcheck learn tests/selftest.sh
+        run: shellcheck -x learn tests/selftest.sh
       - name: Self-test (every answer passes, every start fails)
         run: tests/selftest.sh
       - name: Solve the core lessons in the real editors

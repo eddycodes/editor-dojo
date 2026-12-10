@@ -7,6 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=../learn
 source "$ROOT/learn"
+# shellcheck disable=SC2034 # read by compare() in learn
 QUIET=1
 
 fails=0 count=0
