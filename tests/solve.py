@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEARN = os.path.join(ROOT, "learn")
 STATE = tempfile.mkdtemp(prefix="editor-dojo-solve-")
 ENV = dict(os.environ, EDITOR_DOJO_HOME=STATE, TERM="xterm-256color", NO_COLOR="1")
+SLOW = float(os.environ.get("SOLVE_SLOW", "1"))  # multiply key delays on slow machines (CI)
 
 ESC, CR, BS = "\x1b", "\r", "\x7f"
 UP, DOWN, RIGHT = "\x1b[A", "\x1b[B", "\x1b[C"
@@ -57,15 +58,18 @@ def run(track, n, keys):
         os.execvpe(cmd[0], cmd, ENV)
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
 
+    screen = bytearray()
+
     def drain(secs):
-        end = time.time() + secs
+        end = time.time() + secs * SLOW
         while time.time() < end:
             r, _, _ = select.select([fd], [], [], 0.02)
             if r:
                 try:
-                    os.read(fd, 65536)
+                    screen.extend(os.read(fd, 65536))
                 except OSError:
                     return
+                del screen[:-4000]
 
     drain(0.8)  # let the editor start
     for k in keys:
@@ -75,7 +79,7 @@ def run(track, n, keys):
         os.write(fd, k.encode())
         drain(0.25 if k == ESC else 0.08)
     # wait for exit
-    for _ in range(50):
+    for _ in range(100):
         done, _ = os.waitpid(pid, os.WNOHANG)
         if done:
             break
@@ -83,7 +87,8 @@ def run(track, n, keys):
     else:
         os.kill(pid, signal.SIGKILL)
         os.waitpid(pid, 0)
-        return False, "editor did not exit"
+        text = re.sub(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b[()][0-9A-B]|\x1b[=>]", " ", screen.decode(errors="replace"))
+        return False, "editor did not exit; last screen text:\n" + re.sub(r"\s+", " ", text)[-800:]
     res = subprocess.run([LEARN, "check", track, str(n)], env=ENV, capture_output=True, text=True)
     return res.returncode == 0, res.stdout.strip()
 

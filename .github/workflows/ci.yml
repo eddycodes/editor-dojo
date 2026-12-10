@@ -15,3 +15,5 @@ jobs:
         run: tests/selftest.sh
       - name: Solve the core lessons in the real editors
         run: tests/solve.py
+        env:
+          SOLVE_SLOW: "2"
